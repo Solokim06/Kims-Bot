@@ -1,0 +1,101 @@
+{
+  "name": "kimsbot-vscode-agent",
+  "displayName": "Kims Bot",
+  "description": "Secure VS Code execution bridge for Kims Bot.",
+  "version": "1.16.0",
+  "publisher": "kimsbot",
+  "license": "UNLICENSED",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished",
+    "onCommand:kimsbot.connect",
+    "onCommand:kimsbot.disconnect",
+    "onCommand:kimsbot.start",
+    "onCommand:kimsbot.stop",
+    "onCommand:kimsbot.status"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "kimsbot.connect",
+        "title": "Kims Bot: Connect Local Agent"
+      },
+      {
+        "command": "kimsbot.disconnect",
+        "title": "Kims Bot: Disconnect"
+      },
+      {
+        "command": "kimsbot.start",
+        "title": "Kims Bot: Start"
+      },
+      {
+        "command": "kimsbot.stop",
+        "title": "Kims Bot: Stop"
+      },
+      {
+        "command": "kimsbot.status",
+        "title": "Kims Bot: Show Status"
+      },
+      {
+        "command": "kimsbot.writerSelfTest",
+        "title": "Kims Bot: Run Writer Self-Test"
+      }
+    ],
+    "configuration": {
+      "title": "Kims Bot",
+      "properties": {
+        "kimsbot.localAgentUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8765",
+          "description": "Loopback URL of the Kims Bot local agent."
+        },
+        "kimsbot.pollIntervalMs": {
+          "type": "number",
+          "default": 2000,
+          "minimum": 1000,
+          "maximum": 15000,
+          "description": "How often the extension checks for prepared jobs."
+        },
+        "kimsbot.executionPacing": {
+          "type": "string",
+          "enum": [
+            "slow",
+            "balanced",
+            "fast"
+          ],
+          "default": "balanced",
+          "description": "Controls pauses between actual project file operations."
+        },
+        "kimsbot.thinkingPauseMs": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 0,
+          "maximum": 10000,
+          "description": "Planning pause before project preparation, in milliseconds."
+        },
+        "kimsbot.interactionMode": {
+          "type": "string",
+          "enum": [
+            "assisted",
+            "controlled",
+            "autonomous"
+          ],
+          "default": "autonomous",
+          "description": "Assisted asks before execution; Controlled asks before opening the completed workspace; Autonomous runs without these prompts."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.2.2"
+  }
+}

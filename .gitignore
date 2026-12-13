@@ -1,0 +1,46 @@
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Python environments
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.pyd
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Node dependencies and build output
+node_modules/
+dist/
+.next/
+coverage/
+
+# Generated application data
+Generated-Projects/
+.kimsbot/
+*.log
+
+# IDE and operating system
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Alembic / Python generated files
+*.egg-info/
+
+.env.local
+
+# Local backups and generated release packages
+*.backup
+*.backup-*
+backups/
+*.vsix

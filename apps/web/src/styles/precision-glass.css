@@ -1,0 +1,115 @@
+/* Kims Bot — Precision Glass Surface System */
+
+:root {
+  --kb-glass-base: rgba(14, 21, 38, 0.72);
+  --kb-glass-raised: rgba(22, 30, 51, 0.78);
+  --kb-glass-soft: rgba(18, 27, 46, 0.58);
+  --kb-glass-border: rgba(177, 190, 229, 0.16);
+  --kb-glass-border-strong: rgba(185, 174, 255, 0.27);
+  --kb-glass-reflection: rgba(255, 255, 255, 0.075);
+  --kb-glass-violet: rgba(143, 119, 255, 0.14);
+  --kb-glass-cyan: rgba(91, 213, 211, 0.075);
+  --kb-glass-shadow: 0 22px 58px rgba(0, 0, 0, 0.24);
+  --kb-glass-shadow-hover: 0 28px 72px rgba(0, 0, 0, 0.3);
+  --kb-glass-blur: 22px;
+  --kb-glass-radius: 18px;
+}
+
+.kb-precision-glass {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid var(--kb-glass-border);
+  border-top-color: rgba(225, 230, 255, 0.2);
+  border-radius: var(--kb-glass-radius);
+  background:
+    radial-gradient(ellipse at 8% 0%, var(--kb-glass-violet), transparent 42%),
+    radial-gradient(ellipse at 100% 100%, var(--kb-glass-cyan), transparent 38%),
+    linear-gradient(145deg, rgba(31, 40, 66, 0.84), var(--kb-glass-base) 58%, rgba(10, 17, 32, 0.9));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.055) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    1px 0 0 rgba(255, 255, 255, 0.025) inset,
+    -1px 0 0 rgba(255, 255, 255, 0.018) inset,
+    0 22px 58px rgba(0, 0, 0, 0.24),
+    0 3px 12px rgba(0, 0, 0, 0.12);
+  -webkit-backdrop-filter: blur(var(--kb-glass-blur)) saturate(135%);
+  backdrop-filter: blur(var(--kb-glass-blur)) saturate(135%);
+}
+
+.kb-precision-glass::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(
+    118deg,
+    rgba(255, 255, 255, 0.055),
+    transparent 25%,
+    transparent 72%,
+    rgba(151, 171, 255, 0.035)
+  );
+  content: '';
+  pointer-events: none;
+}
+
+.kb-precision-glass--interactive {
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease,
+    background-color 220ms ease;
+}
+
+.kb-precision-glass--interactive:hover {
+  border-color: var(--kb-glass-border-strong);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.085) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 28px 72px rgba(0, 0, 0, 0.3),
+    0 0 30px rgba(126, 105, 239, 0.075);
+  transform: translateY(-2px);
+}
+
+.kb-precision-glass--subtle {
+  --kb-glass-blur: 16px;
+  --kb-glass-radius: 14px;
+  background: linear-gradient(
+    145deg,
+    rgba(30, 39, 64, 0.68),
+    rgba(12, 19, 34, 0.76)
+  );
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.045) inset,
+    0 14px 36px rgba(0, 0, 0, 0.16);
+}
+
+.kb-precision-glass--elevated {
+  --kb-glass-blur: 26px;
+  --kb-glass-radius: 22px;
+  border-color: rgba(190, 184, 255, 0.2);
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(143, 119, 255, 0.17), transparent 48%),
+    radial-gradient(ellipse at 100% 100%, rgba(91, 213, 211, 0.09), transparent 42%),
+    linear-gradient(145deg, rgba(34, 42, 70, 0.9), rgba(11, 18, 34, 0.94));
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.075) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.2) inset,
+    0 30px 84px rgba(0, 0, 0, 0.32),
+    0 0 44px rgba(126, 105, 239, 0.055);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .kb-precision-glass {
+    background-color: rgba(15, 22, 39, 0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kb-precision-glass--interactive {
+    transition: none;
+  }
+
+  .kb-precision-glass--interactive:hover {
+    transform: none;
+  }
+}
